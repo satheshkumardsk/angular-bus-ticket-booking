@@ -1,0 +1,6 @@
+<div class="bus-details" *ngFor="let bus of busList">
+  <span>{{ bus.operator }}</span>
+  <span>{{ bus.availableSeats }}</span>
+  <span>{{ bus.price }}</span>
+  <button [routerLink]="['book', bus.busId]">Book</button>
+</div>

@@ -1,0 +1,24 @@
+<div class="row" *ngFor="let row of rows; let r = index">
+  <span
+    [ngClass]="
+      getSeatDetails(r + 1, c + 1)?.status +
+      ' ' +
+      getSeatDetails(r + 1, c + 1)?.type
+    "
+    [class.selected]="getSeatDetails(r + 1, c + 1)?.selected"
+    class="seat"
+    *ngFor="let col of columns; let c = index"
+    (click)="setSeatSelection(r + 1, c + 1)"
+  >
+    {{ getSeatDetails(r + 1, c + 1)?.seatNo }}
+  </span>
+</div>
+
+Selected Seats:
+<span class="selected-seats" *ngFor="let seatId of selectedSeats">
+  {{ seatId }}
+</span>
+
+<button [disabled]="!selectedSeats.length" (click)="proceedToBook()">
+  Book
+</button>

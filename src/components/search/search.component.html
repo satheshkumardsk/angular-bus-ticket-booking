@@ -1,0 +1,18 @@
+<form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+  |<label>From</label>
+  <select formControlName="from">
+    <option>Chennai</option>
+  </select>
+
+  <label>To</label>
+  <select formControlName="to">
+    <option>Coimbatore</option>
+  </select>
+
+  <label>Date</label>
+  <input formControlName="travelDate" type="date" />
+
+  <button>Search</button>
+</form>
+
+<app-bus-list *ngIf="busList.length" [busList]="busList"></app-bus-list>

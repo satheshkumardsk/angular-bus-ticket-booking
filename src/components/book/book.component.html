@@ -1,0 +1,5 @@
+<form [formGroup]="bookingForm" (ngSubmit)="book()">
+  <input type="text" formControlName="name" />
+  <input type="email" formControlName="email" />
+  <button>Submit</button>
+</form>
